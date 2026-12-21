@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spike Palestra">
+<meta name="theme-color" content="#111317">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Spike Palestra v0.0</title>
+<style>
+  :root { color-scheme: dark; --bg:#111317; --panel:#1a1d23; --line:#2a2d34; --text:#eceef2; --muted:#a3a8b3; --accent:#9d8fff; --accent-fill:#5b4be0; --ok:#4ade80; --err:#f87171; --warn:#fbbf24; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+         padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 24px); -webkit-tap-highlight-color: transparent; }
+  h1 { font-size: 22px; margin: 4px 0 2px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  dl { display:grid; grid-template-columns: auto 1fr; gap:4px 12px; margin:0; font-size:14px; }
+  dt { color:var(--muted); } dd { margin:0; font-variant-numeric: tabular-nums; word-break: break-all; }
+  textarea { width:100%; min-height:72px; font-size:16px; background:#0c0d10; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  button { min-height:44px; padding:0 14px; font-size:16px; border-radius:10px; border:1px solid var(--line); background:#22252c; color:var(--text); touch-action: manipulation; }
+  button.primary { background:var(--accent-fill); border-color:var(--accent-fill); color:#fff; }
+  button:active { transform: scale(.98); }
+  button:disabled { opacity:.5; }
+  .big { width:100%; min-height:64px; font-size:19px; }
+  #log { list-style:none; margin:0; padding:0; font-size:13px; font-family: ui-monospace, Menlo, monospace; }
+  #log li { padding:6px 0; border-bottom:1px solid var(--line); }
+  .ok { color:var(--ok); } .err { color:var(--err); } .warn { color:var(--warn); }
+  .stats { display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; text-align:center; }
+  .stats b { display:block; font-size:22px; font-variant-numeric: tabular-nums; }
+  .stats span { color:var(--muted); font-size:12px; }
+  small { color: var(--muted); }
+</style>
+</head>
+<body>
+  <h1>Spike Palestra v0.0</h1>
+  <p class="sub">Verifica del backend Google Sheets + Apps Script dall'iPhone. Nessun dato reale: solo righe di prova.</p>
+
+  <h2>1 · Ambiente</h2>
+  <div class="card"><dl id="env"></dl>
+    <div class="row"><button id="btnPersist">Chiedi storage persistente</button><button id="btnWake">Prova Wake Lock</button></div>
+  </div>
+
+  <h2>2 · Configurazione</h2>
+  <div class="card">
+    <p class="sub">Incolla <code>URL_EXEC|TOKEN</code> (dal log di <code>setupSpike()</code> e dal deploy). Resta solo su questo telefono.</p>
+    <textarea id="cfg" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec|token"></textarea>
+    <div class="row"><button id="btnPaste">Incolla</button><button class="primary" id="btnSave">Salva e fai ping</button><button id="btnForget">Dimentica</button></div>
+    <p class="sub" id="cfgState"></p>
+  </div>
+
+  <h2>3 · Prove (a casa)</h2>
+  <div class="card">
+    <div class="row">
+      <button id="t1">T1 · 1 riga</button>
+      <button id="t2">T2 · retry ×5 stesso id</button>
+      <button id="t3">T3 · 25 righe</button>
+    </div>
+    <div class="row">
+      <button id="t4">T4 · timeout forzato</button>
+      <button id="t5">T5 · URL sbagliato</button>
+      <button id="t6">T6 · token errato</button>
+    </div>
+    <p class="sub"><small>Atteso: T2 = 1 inserita + 4 aggiornate · T4 = errore di timeout, poi il reinvio risulta "aggiornata" (il server aveva già scritto) · T5 e T6 = errore riconosciuto, mai "ok".</small></p>
+  </div>
+
+  <h2>4 · In palestra</h2>
+  <div class="card">
+    <button class="primary big" id="gym">Invia una riga (come una serie)</button>
+    <div class="stats" style="margin-top:12px">
+      <div><b id="sTot">0</b><span>invii</span></div>
+      <div><b id="sP50">–</b><span>p50 ms</span></div>
+      <div><b id="sP95">–</b><span>p95 ms</span></div>
+    </div>
+    <p class="sub" id="sFail"></p>
+    <div class="row"><button id="btnCopy">Copia risultati</button><button id="btnClear">Azzera misure</button></div>
+  </div>
+
+  <h2>Registro</h2>
+  <ul id="log"></ul>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

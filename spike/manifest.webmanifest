@@ -1,0 +1,10 @@
+{
+  "name": "Spike Palestra v0.0",
+  "short_name": "Spike",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111317",
+  "theme_color": "#111317"
+}

@@ -1,0 +1,96 @@
+id	nome	gruppo	secondari	attrezzo	tipo_misura	alias
+panca-piana-bilanciere	Panca piana (bilanciere)	Petto	Tricipiti;Spalle	bilanciere	peso_reps	bench press;distensioni su panca;panca
+panca-piana-manubri	Panca piana (manubri)	Petto	Tricipiti;Spalle	manubri	peso_reps	dumbbell bench press;distensioni manubri
+panca-inclinata-bilanciere	Panca inclinata (bilanciere)	Petto	Spalle;Tricipiti	bilanciere	peso_reps	incline bench press;panca 30
+panca-inclinata-manubri	Panca inclinata (manubri)	Petto	Spalle;Tricipiti	manubri	peso_reps	incline dumbbell press
+panca-declinata-bilanciere	Panca declinata (bilanciere)	Petto	Tricipiti	bilanciere	peso_reps	decline bench press
+panca-piana-smith-machine	Panca piana (Smith machine)	Petto	Tricipiti;Spalle	Smith machine	peso_reps	smith bench press;multipower
+chest-press-macchina	Chest press (macchina)	Petto	Tricipiti;Spalle	macchina	peso_reps	distensioni macchina
+croci-manubri	Croci (manubri)	Petto	Spalle	manubri	peso_reps	dumbbell fly;aperture
+croci-ai-cavi	Croci ai cavi	Petto	Spalle	cavi	peso_reps	cable crossover;croci cavi alti
+pectoral-machine	Pectoral machine	Petto		macchina	peso_reps	butterfly;pec deck;peck deck
+dip-alle-parallele-petto	Dip alle parallele (petto)	Petto	Tricipiti;Spalle	corpo libero	corpo_libero	dips;parallele
+piegamenti	Piegamenti	Petto	Tricipiti;Spalle	corpo libero	corpo_libero	push up;flessioni
+pullover-manubrio	Pullover (manubrio)	Petto	Dorsali	manubri	peso_reps	dumbbell pullover
+stacco-da-terra-bilanciere	Stacco da terra (bilanciere)	Lombari	Glutei;Femorali;Trapezi	bilanciere	peso_reps	deadlift;stacco
+trazioni-alla-sbarra	Trazioni alla sbarra	Dorsali	Bicipiti;Schiena alta	corpo libero	corpo_libero	pull up;trazioni prone
+trazioni-presa-supina	Trazioni presa supina	Dorsali	Bicipiti	corpo libero	corpo_libero	chin up;trazioni supine
+trazioni-assistite-macchina	Trazioni assistite (macchina)	Dorsali	Bicipiti	macchina	peso_reps	assisted pull up;gravitron
+lat-machine-avanti	Lat machine avanti	Dorsali	Bicipiti;Schiena alta	cavi	peso_reps	lat pulldown;lat machine
+lat-machine-presa-stretta	Lat machine presa stretta	Dorsali	Bicipiti	cavi	peso_reps	close grip pulldown;triangolo
+pulley-basso	Pulley basso	Schiena alta	Dorsali;Bicipiti	cavi	peso_reps	seated cable row;rematore ai cavi
+rematore-bilanciere	Rematore (bilanciere)	Schiena alta	Dorsali;Bicipiti	bilanciere	peso_reps	barbell row;rematore bilanciere
+rematore-a-un-braccio-manubrio	Rematore a un braccio (manubrio)	Dorsali	Schiena alta;Bicipiti	manubri	peso_reps	one arm dumbbell row
+rematore-t-bar	Rematore T-bar	Schiena alta	Dorsali;Bicipiti	bilanciere	peso_reps	t bar row
+rematore-macchina	Rematore (macchina)	Schiena alta	Dorsali;Bicipiti	macchina	peso_reps	machine row;low row
+pullover-ai-cavi	Pullover ai cavi	Dorsali		cavi	peso_reps	straight arm pulldown;pulldown braccia tese
+hyperextension	Hyperextension	Lombari	Glutei;Femorali	corpo libero	corpo_libero	iperestensioni;back extension
+shrug-bilanciere	Shrug (bilanciere)	Trapezi		bilanciere	peso_reps	scrollate;shrug
+shrug-manubri	Shrug (manubri)	Trapezi		manubri	peso_reps	scrollate manubri
+lento-avanti-bilanciere	Lento avanti (bilanciere)	Spalle	Tricipiti	bilanciere	peso_reps	military press;overhead press;lento in piedi
+lento-avanti-manubri	Lento avanti (manubri)	Spalle	Tricipiti	manubri	peso_reps	shoulder press manubri;distensioni sopra la testa
+shoulder-press-macchina	Shoulder press (macchina)	Spalle	Tricipiti	macchina	peso_reps	lento macchina
+arnold-press	Arnold press	Spalle	Tricipiti	manubri	peso_reps	arnold
+alzate-laterali-manubri	Alzate laterali (manubri)	Spalle		manubri	peso_reps	lateral raise;alzate laterali
+alzate-laterali-ai-cavi	Alzate laterali ai cavi	Spalle		cavi	peso_reps	cable lateral raise
+alzate-frontali-manubri	Alzate frontali (manubri)	Spalle		manubri	peso_reps	front raise
+alzate-posteriori-manubri	Alzate posteriori (manubri)	Spalle	Schiena alta	manubri	peso_reps	reverse fly;rear delt;alzate a 90
+reverse-pectoral-machine	Reverse pectoral machine	Spalle	Schiena alta	macchina	peso_reps	reverse pec deck;rear delt machine
+face-pull	Face pull	Spalle	Schiena alta;Trapezi	cavi	peso_reps	face pull corda
+tirate-al-mento-bilanciere	Tirate al mento (bilanciere)	Spalle	Trapezi	bilanciere	peso_reps	upright row
+curl-bilanciere	Curl (bilanciere)	Bicipiti	Avambracci	bilanciere	peso_reps	barbell curl;curl bilanciere
+curl-bilanciere-ez	Curl (bilanciere EZ)	Bicipiti	Avambracci	bilanciere EZ	peso_reps	ez curl
+curl-manubri	Curl (manubri)	Bicipiti	Avambracci	manubri	peso_reps	dumbbell curl;curl alternato
+curl-a-martello-manubri	Curl a martello (manubri)	Bicipiti	Avambracci	manubri	peso_reps	hammer curl;martello
+curl-su-panca-scott	Curl su panca Scott	Bicipiti		bilanciere EZ	peso_reps	preacher curl;scott
+curl-panca-inclinata-manubri	Curl panca inclinata (manubri)	Bicipiti		manubri	peso_reps	incline dumbbell curl
+curl-concentrato-manubrio	Curl concentrato (manubrio)	Bicipiti		manubri	peso_reps	concentration curl
+curl-ai-cavi	Curl ai cavi	Bicipiti		cavi	peso_reps	cable curl
+curl-macchina	Curl (macchina)	Bicipiti		macchina	peso_reps	machine curl
+french-press-bilanciere-ez	French press (bilanciere EZ)	Tricipiti		bilanciere EZ	peso_reps	skull crusher;french press
+push-down-ai-cavi-corda	Push-down ai cavi (corda)	Tricipiti		cavi	peso_reps	rope pushdown;push down corda
+push-down-ai-cavi-barra	Push-down ai cavi (barra)	Tricipiti		cavi	peso_reps	tricep pushdown;push down
+estensioni-sopra-la-testa-manubrio	Estensioni sopra la testa (manubrio)	Tricipiti		manubri	peso_reps	overhead tricep extension;estensioni tricipiti
+estensioni-sopra-la-testa-ai-cavi	Estensioni sopra la testa ai cavi	Tricipiti		cavi	peso_reps	overhead cable extension
+kickback-manubrio	Kickback (manubrio)	Tricipiti		manubri	peso_reps	tricep kickback
+dip-alle-parallele-tricipiti	Dip alle parallele (tricipiti)	Tricipiti	Petto;Spalle	corpo libero	corpo_libero	tricep dips
+dip-su-panca	Dip su panca	Tricipiti	Spalle	corpo libero	corpo_libero	bench dips
+panca-presa-stretta-bilanciere	Panca presa stretta (bilanciere)	Tricipiti	Petto	bilanciere	peso_reps	close grip bench press
+curl-polsi-bilanciere	Curl polsi (bilanciere)	Avambracci		bilanciere	peso_reps	wrist curl
+squat-bilanciere	Squat (bilanciere)	Quadricipiti	Glutei;Femorali;Lombari	bilanciere	peso_reps	back squat;squat
+front-squat-bilanciere	Front squat (bilanciere)	Quadricipiti	Glutei	bilanciere	peso_reps	squat frontale
+squat-smith-machine	Squat (Smith machine)	Quadricipiti	Glutei	Smith machine	peso_reps	smith squat;multipower squat
+goblet-squat	Goblet squat	Quadricipiti	Glutei	manubri	peso_reps	goblet
+hack-squat-macchina	Hack squat (macchina)	Quadricipiti	Glutei	macchina	peso_reps	hack squat
+leg-press	Leg press	Quadricipiti	Glutei;Femorali	macchina	peso_reps	pressa;leg press 45
+leg-extension	Leg extension	Quadricipiti		macchina	peso_reps	estensioni gambe
+affondi-manubri	Affondi (manubri)	Quadricipiti	Glutei;Femorali	manubri	peso_reps	lunges;affondi
+affondi-camminati-manubri	Affondi camminati (manubri)	Quadricipiti	Glutei	manubri	peso_reps	walking lunges
+bulgarian-split-squat-manubri	Bulgarian split squat (manubri)	Quadricipiti	Glutei	manubri	peso_reps	affondi bulgari;split squat
+step-up-manubri	Step-up (manubri)	Quadricipiti	Glutei	manubri	peso_reps	salite sul gradino
+stacco-rumeno-bilanciere	Stacco rumeno (bilanciere)	Femorali	Glutei;Lombari	bilanciere	peso_reps	romanian deadlift;rdl
+stacco-rumeno-manubri	Stacco rumeno (manubri)	Femorali	Glutei;Lombari	manubri	peso_reps	dumbbell rdl
+stacco-a-gambe-tese-bilanciere	Stacco a gambe tese (bilanciere)	Femorali	Glutei;Lombari	bilanciere	peso_reps	stiff leg deadlift
+leg-curl-sdraiato	Leg curl sdraiato	Femorali		macchina	peso_reps	lying leg curl
+leg-curl-seduto	Leg curl seduto	Femorali		macchina	peso_reps	seated leg curl
+good-morning-bilanciere	Good morning (bilanciere)	Femorali	Lombari;Glutei	bilanciere	peso_reps	good morning
+hip-thrust-bilanciere	Hip thrust (bilanciere)	Glutei	Femorali	bilanciere	peso_reps	hip thrust;spinte d'anca
+hip-thrust-macchina	Hip thrust (macchina)	Glutei	Femorali	macchina	peso_reps	glute drive
+ponte-glutei	Ponte glutei	Glutei	Femorali	corpo libero	corpo_libero	glute bridge
+slanci-ai-cavi	Slanci ai cavi	Glutei		cavi	peso_reps	cable kickback;glute kickback
+abductor-machine	Abductor machine	Abduttori	Glutei	macchina	peso_reps	abduttori;hip abduction
+adductor-machine	Adductor machine	Adduttori		macchina	peso_reps	adduttori;hip adduction
+calf-in-piedi-macchina	Calf in piedi (macchina)	Polpacci		macchina	peso_reps	standing calf raise;polpacci in piedi
+calf-seduto-macchina	Calf seduto (macchina)	Polpacci		macchina	peso_reps	seated calf raise
+calf-alla-leg-press	Calf alla leg press	Polpacci		macchina	peso_reps	calf press
+crunch	Crunch	Addominali		corpo libero	corpo_libero	addominali;crunch a terra
+crunch-ai-cavi	Crunch ai cavi	Addominali		cavi	peso_reps	cable crunch;crunch inginocchiato
+crunch-macchina	Crunch (macchina)	Addominali		macchina	peso_reps	ab crunch machine
+plank	Plank	Addominali	Obliqui	corpo libero	corpo_libero	plank;tenuta
+plank-laterale	Plank laterale	Obliqui	Addominali	corpo libero	corpo_libero	side plank
+leg-raise-alla-sbarra	Leg raise alla sbarra	Addominali	Obliqui	corpo libero	corpo_libero	hanging leg raise;sollevamento gambe
+leg-raise-alla-sedia-romana	Leg raise alla sedia romana	Addominali		corpo libero	corpo_libero	captain's chair;knee raise
+russian-twist	Russian twist	Obliqui	Addominali	corpo libero	corpo_libero	torsioni
+ab-wheel	Ab wheel	Addominali		corpo libero	corpo_libero	ruota addominali;rollout
+pallof-press-ai-cavi	Pallof press ai cavi	Obliqui	Addominali	cavi	peso_reps	antirotazione
+kettlebell-swing	Kettlebell swing	Glutei	Femorali;Lombari	kettlebell	peso_reps	swing

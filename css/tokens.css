@@ -1,0 +1,135 @@
+/* =========================================================
+   tokens.css — unica fonte dei valori visivi.
+   Livelli: 1) primitivi  2) semantici  3) componente.
+   I componenti usano SOLO i livelli 2 e 3.
+   Contrasti calcolati (WCAG 2.x) indicati nei commenti.
+   ========================================================= */
+:root {
+  color-scheme: dark;
+
+  /* ---------- 1. PRIMITIVI ---------- */
+  /* Grigi */
+  --gray-1000: #000000;
+  --gray-950:  #0E0F12;   /* fondo app */
+  --gray-900:  #17181C;   /* card */
+  --gray-850:  #202228;   /* input, sheet, tab bar */
+  --gray-800:  #2A2D34;   /* premuto — mai testo muted sopra */
+  --gray-700:  #3A3E46;   /* hairline decorativa */
+  --gray-600:  #6B7180;   /* bordo controlli (3.63 su card) */
+  --gray-400:  #8E939C;   /* testo muted */
+  --gray-300:  #B4B8C0;   /* testo secondario */
+  --gray-100:  #E9EAEE;   /* fondo chiaro miniature immagine (v0.2) */
+  --gray-50:   #F4F5F7;   /* testo primario */
+
+  /* Colori */
+  --violet-400: #9D8FFF;
+  --violet-600: #5B4BE0;
+  --green-400:  #3DD68C;
+  --green-900:  #143D2A;
+  --amber-400:  #F5B83D;
+  --amber-950:  #3B3221;
+  --sky-400:    #5AAEFF;
+  --sky-950:    #223040;
+  --red-400:    #FF6B6E;
+  --red-600:    #C8333A;
+  --red-950:    #3C2529;
+  --orange-400: #FF9F43;
+  --teal-400:   #4FD1C5;
+  --pink-400:   #FF8FB1;
+  --lime-400:   #B5E655;
+
+  /* Tipografia */
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --fs-11: 11px; --fs-13: 13px; --fs-15: 15px; --fs-17: 17px;
+  --fs-22: 22px; --fs-28: 28px; --fs-56: 56px;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+
+  /* Spaziatura (base 4) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+
+  /* Raggi */
+  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px;
+  --radius-xl: 16px; --radius-pill: 999px;
+
+  /* Motion */
+  --dur-fast: 120ms; --dur-base: 200ms; --dur-slow: 280ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+
+  /* ---------- 2. SEMANTICI ---------- */
+  /* Superfici */
+  --surface-app:     var(--gray-950);
+  --surface-card:    var(--gray-900);
+  --surface-raised:  var(--gray-850);
+  --surface-pressed: var(--gray-800);
+  --surface-blur:    rgb(14 15 18 / 0.85);   /* = gray-950 @85% per header/tab bar */
+  --surface-media:   var(--gray-100);         /* dietro immagini esercizio con fondo bianco */
+
+  /* Testo  (app / card / raised) */
+  --text-primary:   var(--gray-50);     /* 17.57 / 16.26 / 14.57 */
+  --text-secondary: var(--gray-300);    /*  9.64 /  8.92 /  7.99 */
+  --text-muted:     var(--gray-400);    /*  6.21 /  5.75 /  5.15 — VIETATO su pressed e success-subtle */
+  --text-accent:    var(--violet-400);  /*  7.12 /  6.59 /  5.91 */
+  --text-on-accent: #FFFFFF;            /* su violet-600 = 5.95 */
+  --text-on-success: var(--gray-950);   /* su green-400 = 10.22 */
+
+  /* Bordi */
+  --border-subtle:  var(--gray-700);    /* decorativo */
+  --border-control: var(--gray-600);    /* 3.63 card / 3.25 raised */
+  --focus-ring:     var(--violet-400);
+
+  /* Azioni */
+  --action-primary-bg: var(--violet-600);
+  --action-danger-bg:  var(--red-600);   /* testo bianco = 5.26 */
+
+  /* Stato serie */
+  --status-success:        var(--green-400);   /* 9.46 card */
+  --status-success-subtle: var(--green-900);   /* fondo riga completata */
+
+  /* Stato sync */
+  --sync-local:   var(--text-muted);    /* salvato sul telefono */
+  --sync-sending: var(--text-muted);    /* invio in corso */
+  --sync-queued:  var(--orange-400);    /* 9.39 app / 7.79 raised */
+  --sync-ok:      var(--green-400);     /* 10.22 app */
+  --sync-error:   var(--red-400);       /* 6.92 app / 5.74 raised */
+
+  /* Tipo serie: colore lettera + fondo OPACO (non trasparente) */
+  --set-normal-fg:  var(--text-secondary);  /* numero, nessun fondo */
+  --set-warmup-fg:  var(--amber-400);
+  --set-warmup-bg:  var(--amber-950);       /* 7.09 */
+  --set-drop-fg:    var(--sky-400);
+  --set-drop-bg:    var(--sky-950);         /* 5.71 */
+  --set-failure-fg: var(--red-400);
+  --set-failure-bg: var(--red-950);         /* 5.09 */
+
+  /* Superserie (barra laterale + etichetta testuale) */
+  --superset-1: var(--teal-400);   /* 9.51 card */
+  --superset-2: var(--pink-400);   /* 8.29 card */
+  --superset-3: var(--lime-400);   /* 12.18 card */
+
+  /* ---------- 3. COMPONENTE ---------- */
+  --touch-min:   44px;
+  --set-row-h:   48px;
+  --set-badge:   28px;
+  --set-check:   32px;
+  --input-h:     40px;
+  --input-fs:    var(--fs-17);   /* ≥16px: evita lo zoom di Safari al focus */
+  --thumb:       44px;
+  --thumb-lg:    64px;           /* dettaglio esercizio */
+  --topbar-h:    44px;
+  --tabbar-h:    49px;
+  --rest-bar-h:  56px;
+  --sync-dot:    8px;
+  --sync-icon:   18px;
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

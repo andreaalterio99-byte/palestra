@@ -1,0 +1,1386 @@
+{
+ "schema_version": 1,
+ "generated": "2026-12-20",
+ "gruppi": [
+  "Petto",
+  "Dorsali",
+  "Schiena alta",
+  "Lombari",
+  "Trapezi",
+  "Spalle",
+  "Bicipiti",
+  "Tricipiti",
+  "Avambracci",
+  "Quadricipiti",
+  "Femorali",
+  "Glutei",
+  "Polpacci",
+  "Adduttori",
+  "Abduttori",
+  "Addominali",
+  "Obliqui"
+ ],
+ "attrezzi": [
+  "bilanciere",
+  "manubri",
+  "cavi",
+  "macchina",
+  "corpo libero",
+  "bilanciere EZ",
+  "kettlebell",
+  "Smith machine",
+  "elastici"
+ ],
+ "exercises": [
+  {
+   "id": "panca-piana-bilanciere",
+   "nome": "Panca piana (bilanciere)",
+   "gruppo": "Petto",
+   "secondari": [
+    "Tricipiti",
+    "Spalle"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "bench press",
+    "distensioni su panca",
+    "panca"
+   ],
+   "img": ""
+  },
+  {
+   "id": "panca-piana-manubri",
+   "nome": "Panca piana (manubri)",
+   "gruppo": "Petto",
+   "secondari": [
+    "Tricipiti",
+    "Spalle"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "dumbbell bench press",
+    "distensioni manubri"
+   ],
+   "img": ""
+  },
+  {
+   "id": "panca-inclinata-bilanciere",
+   "nome": "Panca inclinata (bilanciere)",
+   "gruppo": "Petto",
+   "secondari": [
+    "Spalle",
+    "Tricipiti"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "incline bench press",
+    "panca 30"
+   ],
+   "img": ""
+  },
+  {
+   "id": "panca-inclinata-manubri",
+   "nome": "Panca inclinata (manubri)",
+   "gruppo": "Petto",
+   "secondari": [
+    "Spalle",
+    "Tricipiti"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "incline dumbbell press"
+   ],
+   "img": ""
+  },
+  {
+   "id": "panca-declinata-bilanciere",
+   "nome": "Panca declinata (bilanciere)",
+   "gruppo": "Petto",
+   "secondari": [
+    "Tricipiti"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "decline bench press"
+   ],
+   "img": ""
+  },
+  {
+   "id": "panca-piana-smith-machine",
+   "nome": "Panca piana (Smith machine)",
+   "gruppo": "Petto",
+   "secondari": [
+    "Tricipiti",
+    "Spalle"
+   ],
+   "attrezzo": "Smith machine",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "smith bench press",
+    "multipower"
+   ],
+   "img": ""
+  },
+  {
+   "id": "chest-press-macchina",
+   "nome": "Chest press (macchina)",
+   "gruppo": "Petto",
+   "secondari": [
+    "Tricipiti",
+    "Spalle"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "distensioni macchina"
+   ],
+   "img": ""
+  },
+  {
+   "id": "croci-manubri",
+   "nome": "Croci (manubri)",
+   "gruppo": "Petto",
+   "secondari": [
+    "Spalle"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "dumbbell fly",
+    "aperture"
+   ],
+   "img": ""
+  },
+  {
+   "id": "croci-ai-cavi",
+   "nome": "Croci ai cavi",
+   "gruppo": "Petto",
+   "secondari": [
+    "Spalle"
+   ],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "cable crossover",
+    "croci cavi alti"
+   ],
+   "img": ""
+  },
+  {
+   "id": "pectoral-machine",
+   "nome": "Pectoral machine",
+   "gruppo": "Petto",
+   "secondari": [],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "butterfly",
+    "pec deck",
+    "peck deck"
+   ],
+   "img": ""
+  },
+  {
+   "id": "dip-alle-parallele-petto",
+   "nome": "Dip alle parallele (petto)",
+   "gruppo": "Petto",
+   "secondari": [
+    "Tricipiti",
+    "Spalle"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "dips",
+    "parallele"
+   ],
+   "img": ""
+  },
+  {
+   "id": "piegamenti",
+   "nome": "Piegamenti",
+   "gruppo": "Petto",
+   "secondari": [
+    "Tricipiti",
+    "Spalle"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "push up",
+    "flessioni"
+   ],
+   "img": ""
+  },
+  {
+   "id": "pullover-manubrio",
+   "nome": "Pullover (manubrio)",
+   "gruppo": "Petto",
+   "secondari": [
+    "Dorsali"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "dumbbell pullover"
+   ],
+   "img": ""
+  },
+  {
+   "id": "stacco-da-terra-bilanciere",
+   "nome": "Stacco da terra (bilanciere)",
+   "gruppo": "Lombari",
+   "secondari": [
+    "Glutei",
+    "Femorali",
+    "Trapezi"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "deadlift",
+    "stacco"
+   ],
+   "img": ""
+  },
+  {
+   "id": "trazioni-alla-sbarra",
+   "nome": "Trazioni alla sbarra",
+   "gruppo": "Dorsali",
+   "secondari": [
+    "Bicipiti",
+    "Schiena alta"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "pull up",
+    "trazioni prone"
+   ],
+   "img": ""
+  },
+  {
+   "id": "trazioni-presa-supina",
+   "nome": "Trazioni presa supina",
+   "gruppo": "Dorsali",
+   "secondari": [
+    "Bicipiti"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "chin up",
+    "trazioni supine"
+   ],
+   "img": ""
+  },
+  {
+   "id": "trazioni-assistite-macchina",
+   "nome": "Trazioni assistite (macchina)",
+   "gruppo": "Dorsali",
+   "secondari": [
+    "Bicipiti"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "assisted pull up",
+    "gravitron"
+   ],
+   "img": ""
+  },
+  {
+   "id": "lat-machine-avanti",
+   "nome": "Lat machine avanti",
+   "gruppo": "Dorsali",
+   "secondari": [
+    "Bicipiti",
+    "Schiena alta"
+   ],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "lat pulldown",
+    "lat machine"
+   ],
+   "img": ""
+  },
+  {
+   "id": "lat-machine-presa-stretta",
+   "nome": "Lat machine presa stretta",
+   "gruppo": "Dorsali",
+   "secondari": [
+    "Bicipiti"
+   ],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "close grip pulldown",
+    "triangolo"
+   ],
+   "img": ""
+  },
+  {
+   "id": "pulley-basso",
+   "nome": "Pulley basso",
+   "gruppo": "Schiena alta",
+   "secondari": [
+    "Dorsali",
+    "Bicipiti"
+   ],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "seated cable row",
+    "rematore ai cavi"
+   ],
+   "img": ""
+  },
+  {
+   "id": "rematore-bilanciere",
+   "nome": "Rematore (bilanciere)",
+   "gruppo": "Schiena alta",
+   "secondari": [
+    "Dorsali",
+    "Bicipiti"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "barbell row",
+    "rematore bilanciere"
+   ],
+   "img": ""
+  },
+  {
+   "id": "rematore-a-un-braccio-manubrio",
+   "nome": "Rematore a un braccio (manubrio)",
+   "gruppo": "Dorsali",
+   "secondari": [
+    "Schiena alta",
+    "Bicipiti"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "one arm dumbbell row"
+   ],
+   "img": ""
+  },
+  {
+   "id": "rematore-t-bar",
+   "nome": "Rematore T-bar",
+   "gruppo": "Schiena alta",
+   "secondari": [
+    "Dorsali",
+    "Bicipiti"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "t bar row"
+   ],
+   "img": ""
+  },
+  {
+   "id": "rematore-macchina",
+   "nome": "Rematore (macchina)",
+   "gruppo": "Schiena alta",
+   "secondari": [
+    "Dorsali",
+    "Bicipiti"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "machine row",
+    "low row"
+   ],
+   "img": ""
+  },
+  {
+   "id": "pullover-ai-cavi",
+   "nome": "Pullover ai cavi",
+   "gruppo": "Dorsali",
+   "secondari": [],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "straight arm pulldown",
+    "pulldown braccia tese"
+   ],
+   "img": ""
+  },
+  {
+   "id": "hyperextension",
+   "nome": "Hyperextension",
+   "gruppo": "Lombari",
+   "secondari": [
+    "Glutei",
+    "Femorali"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "iperestensioni",
+    "back extension"
+   ],
+   "img": ""
+  },
+  {
+   "id": "shrug-bilanciere",
+   "nome": "Shrug (bilanciere)",
+   "gruppo": "Trapezi",
+   "secondari": [],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "scrollate",
+    "shrug"
+   ],
+   "img": ""
+  },
+  {
+   "id": "shrug-manubri",
+   "nome": "Shrug (manubri)",
+   "gruppo": "Trapezi",
+   "secondari": [],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "scrollate manubri"
+   ],
+   "img": ""
+  },
+  {
+   "id": "lento-avanti-bilanciere",
+   "nome": "Lento avanti (bilanciere)",
+   "gruppo": "Spalle",
+   "secondari": [
+    "Tricipiti"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "military press",
+    "overhead press",
+    "lento in piedi"
+   ],
+   "img": ""
+  },
+  {
+   "id": "lento-avanti-manubri",
+   "nome": "Lento avanti (manubri)",
+   "gruppo": "Spalle",
+   "secondari": [
+    "Tricipiti"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "shoulder press manubri",
+    "distensioni sopra la testa"
+   ],
+   "img": ""
+  },
+  {
+   "id": "shoulder-press-macchina",
+   "nome": "Shoulder press (macchina)",
+   "gruppo": "Spalle",
+   "secondari": [
+    "Tricipiti"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "lento macchina"
+   ],
+   "img": ""
+  },
+  {
+   "id": "arnold-press",
+   "nome": "Arnold press",
+   "gruppo": "Spalle",
+   "secondari": [
+    "Tricipiti"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "arnold"
+   ],
+   "img": ""
+  },
+  {
+   "id": "alzate-laterali-manubri",
+   "nome": "Alzate laterali (manubri)",
+   "gruppo": "Spalle",
+   "secondari": [],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "lateral raise",
+    "alzate laterali"
+   ],
+   "img": ""
+  },
+  {
+   "id": "alzate-laterali-ai-cavi",
+   "nome": "Alzate laterali ai cavi",
+   "gruppo": "Spalle",
+   "secondari": [],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "cable lateral raise"
+   ],
+   "img": ""
+  },
+  {
+   "id": "alzate-frontali-manubri",
+   "nome": "Alzate frontali (manubri)",
+   "gruppo": "Spalle",
+   "secondari": [],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "front raise"
+   ],
+   "img": ""
+  },
+  {
+   "id": "alzate-posteriori-manubri",
+   "nome": "Alzate posteriori (manubri)",
+   "gruppo": "Spalle",
+   "secondari": [
+    "Schiena alta"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "reverse fly",
+    "rear delt",
+    "alzate a 90"
+   ],
+   "img": ""
+  },
+  {
+   "id": "reverse-pectoral-machine",
+   "nome": "Reverse pectoral machine",
+   "gruppo": "Spalle",
+   "secondari": [
+    "Schiena alta"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "reverse pec deck",
+    "rear delt machine"
+   ],
+   "img": ""
+  },
+  {
+   "id": "face-pull",
+   "nome": "Face pull",
+   "gruppo": "Spalle",
+   "secondari": [
+    "Schiena alta",
+    "Trapezi"
+   ],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "face pull corda"
+   ],
+   "img": ""
+  },
+  {
+   "id": "tirate-al-mento-bilanciere",
+   "nome": "Tirate al mento (bilanciere)",
+   "gruppo": "Spalle",
+   "secondari": [
+    "Trapezi"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "upright row"
+   ],
+   "img": ""
+  },
+  {
+   "id": "curl-bilanciere",
+   "nome": "Curl (bilanciere)",
+   "gruppo": "Bicipiti",
+   "secondari": [
+    "Avambracci"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "barbell curl",
+    "curl bilanciere"
+   ],
+   "img": ""
+  },
+  {
+   "id": "curl-bilanciere-ez",
+   "nome": "Curl (bilanciere EZ)",
+   "gruppo": "Bicipiti",
+   "secondari": [
+    "Avambracci"
+   ],
+   "attrezzo": "bilanciere EZ",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "ez curl"
+   ],
+   "img": ""
+  },
+  {
+   "id": "curl-manubri",
+   "nome": "Curl (manubri)",
+   "gruppo": "Bicipiti",
+   "secondari": [
+    "Avambracci"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "dumbbell curl",
+    "curl alternato"
+   ],
+   "img": ""
+  },
+  {
+   "id": "curl-a-martello-manubri",
+   "nome": "Curl a martello (manubri)",
+   "gruppo": "Bicipiti",
+   "secondari": [
+    "Avambracci"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "hammer curl",
+    "martello"
+   ],
+   "img": ""
+  },
+  {
+   "id": "curl-su-panca-scott",
+   "nome": "Curl su panca Scott",
+   "gruppo": "Bicipiti",
+   "secondari": [],
+   "attrezzo": "bilanciere EZ",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "preacher curl",
+    "scott"
+   ],
+   "img": ""
+  },
+  {
+   "id": "curl-panca-inclinata-manubri",
+   "nome": "Curl panca inclinata (manubri)",
+   "gruppo": "Bicipiti",
+   "secondari": [],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "incline dumbbell curl"
+   ],
+   "img": ""
+  },
+  {
+   "id": "curl-concentrato-manubrio",
+   "nome": "Curl concentrato (manubrio)",
+   "gruppo": "Bicipiti",
+   "secondari": [],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "concentration curl"
+   ],
+   "img": ""
+  },
+  {
+   "id": "curl-ai-cavi",
+   "nome": "Curl ai cavi",
+   "gruppo": "Bicipiti",
+   "secondari": [],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "cable curl"
+   ],
+   "img": ""
+  },
+  {
+   "id": "curl-macchina",
+   "nome": "Curl (macchina)",
+   "gruppo": "Bicipiti",
+   "secondari": [],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "machine curl"
+   ],
+   "img": ""
+  },
+  {
+   "id": "french-press-bilanciere-ez",
+   "nome": "French press (bilanciere EZ)",
+   "gruppo": "Tricipiti",
+   "secondari": [],
+   "attrezzo": "bilanciere EZ",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "skull crusher",
+    "french press"
+   ],
+   "img": ""
+  },
+  {
+   "id": "push-down-ai-cavi-corda",
+   "nome": "Push-down ai cavi (corda)",
+   "gruppo": "Tricipiti",
+   "secondari": [],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "rope pushdown",
+    "push down corda"
+   ],
+   "img": ""
+  },
+  {
+   "id": "push-down-ai-cavi-barra",
+   "nome": "Push-down ai cavi (barra)",
+   "gruppo": "Tricipiti",
+   "secondari": [],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "tricep pushdown",
+    "push down"
+   ],
+   "img": ""
+  },
+  {
+   "id": "estensioni-sopra-la-testa-manubrio",
+   "nome": "Estensioni sopra la testa (manubrio)",
+   "gruppo": "Tricipiti",
+   "secondari": [],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "overhead tricep extension",
+    "estensioni tricipiti"
+   ],
+   "img": ""
+  },
+  {
+   "id": "estensioni-sopra-la-testa-ai-cavi",
+   "nome": "Estensioni sopra la testa ai cavi",
+   "gruppo": "Tricipiti",
+   "secondari": [],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "overhead cable extension"
+   ],
+   "img": ""
+  },
+  {
+   "id": "kickback-manubrio",
+   "nome": "Kickback (manubrio)",
+   "gruppo": "Tricipiti",
+   "secondari": [],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "tricep kickback"
+   ],
+   "img": ""
+  },
+  {
+   "id": "dip-alle-parallele-tricipiti",
+   "nome": "Dip alle parallele (tricipiti)",
+   "gruppo": "Tricipiti",
+   "secondari": [
+    "Petto",
+    "Spalle"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "tricep dips"
+   ],
+   "img": ""
+  },
+  {
+   "id": "dip-su-panca",
+   "nome": "Dip su panca",
+   "gruppo": "Tricipiti",
+   "secondari": [
+    "Spalle"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "bench dips"
+   ],
+   "img": ""
+  },
+  {
+   "id": "panca-presa-stretta-bilanciere",
+   "nome": "Panca presa stretta (bilanciere)",
+   "gruppo": "Tricipiti",
+   "secondari": [
+    "Petto"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "close grip bench press"
+   ],
+   "img": ""
+  },
+  {
+   "id": "curl-polsi-bilanciere",
+   "nome": "Curl polsi (bilanciere)",
+   "gruppo": "Avambracci",
+   "secondari": [],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "wrist curl"
+   ],
+   "img": ""
+  },
+  {
+   "id": "squat-bilanciere",
+   "nome": "Squat (bilanciere)",
+   "gruppo": "Quadricipiti",
+   "secondari": [
+    "Glutei",
+    "Femorali",
+    "Lombari"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "back squat",
+    "squat"
+   ],
+   "img": ""
+  },
+  {
+   "id": "front-squat-bilanciere",
+   "nome": "Front squat (bilanciere)",
+   "gruppo": "Quadricipiti",
+   "secondari": [
+    "Glutei"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "squat frontale"
+   ],
+   "img": ""
+  },
+  {
+   "id": "squat-smith-machine",
+   "nome": "Squat (Smith machine)",
+   "gruppo": "Quadricipiti",
+   "secondari": [
+    "Glutei"
+   ],
+   "attrezzo": "Smith machine",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "smith squat",
+    "multipower squat"
+   ],
+   "img": ""
+  },
+  {
+   "id": "goblet-squat",
+   "nome": "Goblet squat",
+   "gruppo": "Quadricipiti",
+   "secondari": [
+    "Glutei"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "goblet"
+   ],
+   "img": ""
+  },
+  {
+   "id": "hack-squat-macchina",
+   "nome": "Hack squat (macchina)",
+   "gruppo": "Quadricipiti",
+   "secondari": [
+    "Glutei"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "hack squat"
+   ],
+   "img": ""
+  },
+  {
+   "id": "leg-press",
+   "nome": "Leg press",
+   "gruppo": "Quadricipiti",
+   "secondari": [
+    "Glutei",
+    "Femorali"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "pressa",
+    "leg press 45"
+   ],
+   "img": ""
+  },
+  {
+   "id": "leg-extension",
+   "nome": "Leg extension",
+   "gruppo": "Quadricipiti",
+   "secondari": [],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "estensioni gambe"
+   ],
+   "img": ""
+  },
+  {
+   "id": "affondi-manubri",
+   "nome": "Affondi (manubri)",
+   "gruppo": "Quadricipiti",
+   "secondari": [
+    "Glutei",
+    "Femorali"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "lunges",
+    "affondi"
+   ],
+   "img": ""
+  },
+  {
+   "id": "affondi-camminati-manubri",
+   "nome": "Affondi camminati (manubri)",
+   "gruppo": "Quadricipiti",
+   "secondari": [
+    "Glutei"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "walking lunges"
+   ],
+   "img": ""
+  },
+  {
+   "id": "bulgarian-split-squat-manubri",
+   "nome": "Bulgarian split squat (manubri)",
+   "gruppo": "Quadricipiti",
+   "secondari": [
+    "Glutei"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "affondi bulgari",
+    "split squat"
+   ],
+   "img": ""
+  },
+  {
+   "id": "step-up-manubri",
+   "nome": "Step-up (manubri)",
+   "gruppo": "Quadricipiti",
+   "secondari": [
+    "Glutei"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "salite sul gradino"
+   ],
+   "img": ""
+  },
+  {
+   "id": "stacco-rumeno-bilanciere",
+   "nome": "Stacco rumeno (bilanciere)",
+   "gruppo": "Femorali",
+   "secondari": [
+    "Glutei",
+    "Lombari"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "romanian deadlift",
+    "rdl"
+   ],
+   "img": ""
+  },
+  {
+   "id": "stacco-rumeno-manubri",
+   "nome": "Stacco rumeno (manubri)",
+   "gruppo": "Femorali",
+   "secondari": [
+    "Glutei",
+    "Lombari"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "dumbbell rdl"
+   ],
+   "img": ""
+  },
+  {
+   "id": "stacco-a-gambe-tese-bilanciere",
+   "nome": "Stacco a gambe tese (bilanciere)",
+   "gruppo": "Femorali",
+   "secondari": [
+    "Glutei",
+    "Lombari"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "stiff leg deadlift"
+   ],
+   "img": ""
+  },
+  {
+   "id": "leg-curl-sdraiato",
+   "nome": "Leg curl sdraiato",
+   "gruppo": "Femorali",
+   "secondari": [],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "lying leg curl"
+   ],
+   "img": ""
+  },
+  {
+   "id": "leg-curl-seduto",
+   "nome": "Leg curl seduto",
+   "gruppo": "Femorali",
+   "secondari": [],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "seated leg curl"
+   ],
+   "img": ""
+  },
+  {
+   "id": "good-morning-bilanciere",
+   "nome": "Good morning (bilanciere)",
+   "gruppo": "Femorali",
+   "secondari": [
+    "Lombari",
+    "Glutei"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "good morning"
+   ],
+   "img": ""
+  },
+  {
+   "id": "hip-thrust-bilanciere",
+   "nome": "Hip thrust (bilanciere)",
+   "gruppo": "Glutei",
+   "secondari": [
+    "Femorali"
+   ],
+   "attrezzo": "bilanciere",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "hip thrust",
+    "spinte d'anca"
+   ],
+   "img": ""
+  },
+  {
+   "id": "hip-thrust-macchina",
+   "nome": "Hip thrust (macchina)",
+   "gruppo": "Glutei",
+   "secondari": [
+    "Femorali"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "glute drive"
+   ],
+   "img": ""
+  },
+  {
+   "id": "ponte-glutei",
+   "nome": "Ponte glutei",
+   "gruppo": "Glutei",
+   "secondari": [
+    "Femorali"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "glute bridge"
+   ],
+   "img": ""
+  },
+  {
+   "id": "slanci-ai-cavi",
+   "nome": "Slanci ai cavi",
+   "gruppo": "Glutei",
+   "secondari": [],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "cable kickback",
+    "glute kickback"
+   ],
+   "img": ""
+  },
+  {
+   "id": "abductor-machine",
+   "nome": "Abductor machine",
+   "gruppo": "Abduttori",
+   "secondari": [
+    "Glutei"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "abduttori",
+    "hip abduction"
+   ],
+   "img": ""
+  },
+  {
+   "id": "adductor-machine",
+   "nome": "Adductor machine",
+   "gruppo": "Adduttori",
+   "secondari": [],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "adduttori",
+    "hip adduction"
+   ],
+   "img": ""
+  },
+  {
+   "id": "calf-in-piedi-macchina",
+   "nome": "Calf in piedi (macchina)",
+   "gruppo": "Polpacci",
+   "secondari": [],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "standing calf raise",
+    "polpacci in piedi"
+   ],
+   "img": ""
+  },
+  {
+   "id": "calf-seduto-macchina",
+   "nome": "Calf seduto (macchina)",
+   "gruppo": "Polpacci",
+   "secondari": [],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "seated calf raise"
+   ],
+   "img": ""
+  },
+  {
+   "id": "calf-alla-leg-press",
+   "nome": "Calf alla leg press",
+   "gruppo": "Polpacci",
+   "secondari": [],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "calf press"
+   ],
+   "img": ""
+  },
+  {
+   "id": "crunch",
+   "nome": "Crunch",
+   "gruppo": "Addominali",
+   "secondari": [],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "addominali",
+    "crunch a terra"
+   ],
+   "img": ""
+  },
+  {
+   "id": "crunch-ai-cavi",
+   "nome": "Crunch ai cavi",
+   "gruppo": "Addominali",
+   "secondari": [],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "cable crunch",
+    "crunch inginocchiato"
+   ],
+   "img": ""
+  },
+  {
+   "id": "crunch-macchina",
+   "nome": "Crunch (macchina)",
+   "gruppo": "Addominali",
+   "secondari": [],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "ab crunch machine"
+   ],
+   "img": ""
+  },
+  {
+   "id": "plank",
+   "nome": "Plank",
+   "gruppo": "Addominali",
+   "secondari": [
+    "Obliqui"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "plank",
+    "tenuta"
+   ],
+   "img": ""
+  },
+  {
+   "id": "plank-laterale",
+   "nome": "Plank laterale",
+   "gruppo": "Obliqui",
+   "secondari": [
+    "Addominali"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "side plank"
+   ],
+   "img": ""
+  },
+  {
+   "id": "leg-raise-alla-sbarra",
+   "nome": "Leg raise alla sbarra",
+   "gruppo": "Addominali",
+   "secondari": [
+    "Obliqui"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "hanging leg raise",
+    "sollevamento gambe"
+   ],
+   "img": ""
+  },
+  {
+   "id": "leg-raise-alla-sedia-romana",
+   "nome": "Leg raise alla sedia romana",
+   "gruppo": "Addominali",
+   "secondari": [],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "captain's chair",
+    "knee raise"
+   ],
+   "img": ""
+  },
+  {
+   "id": "russian-twist",
+   "nome": "Russian twist",
+   "gruppo": "Obliqui",
+   "secondari": [
+    "Addominali"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "torsioni"
+   ],
+   "img": ""
+  },
+  {
+   "id": "ab-wheel",
+   "nome": "Ab wheel",
+   "gruppo": "Addominali",
+   "secondari": [],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "ruota addominali",
+    "rollout"
+   ],
+   "img": ""
+  },
+  {
+   "id": "pallof-press-ai-cavi",
+   "nome": "Pallof press ai cavi",
+   "gruppo": "Obliqui",
+   "secondari": [
+    "Addominali"
+   ],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "antirotazione"
+   ],
+   "img": ""
+  },
+  {
+   "id": "kettlebell-swing",
+   "nome": "Kettlebell swing",
+   "gruppo": "Glutei",
+   "secondari": [
+    "Femorali",
+    "Lombari"
+   ],
+   "attrezzo": "kettlebell",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "swing"
+   ],
+   "img": ""
+  }
+ ]
+}

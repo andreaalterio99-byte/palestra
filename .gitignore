@@ -1,0 +1,11 @@
+# Export dei dati personali: mai nel repo pubblico
+palestra-*.json
+*.export.json
+# Ambiente locale
+node_modules/
+.DS_Store
+# Documenti del council e config locale: restano solo sul PC
+.claude/
+
+# Progetti clasp locali (contengono gli id degli script)
+.deploy/
