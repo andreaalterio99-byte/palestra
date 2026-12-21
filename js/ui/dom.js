@@ -1,8 +1,10 @@
 // Mini helper DOM senza librerie: h() crea elementi, sheet() e toast() per i dialoghi.
 
+const SVG_TAGS = new Set(['svg', 'path', 'polyline', 'circle', 'line', 'rect', 'g', 'text']);
+
 /** h('div', {class, onClick, value, ...}, ...figli). Figli: nodi, stringhe, numeri, array, null. */
 export function h(tag, props, ...children) {
-  const el = tag === 'svg' || tag === 'path' || tag === 'polyline' || tag === 'circle' || tag === 'line' || tag === 'rect'
+  const el = SVG_TAGS.has(tag)
     ? document.createElementNS('http://www.w3.org/2000/svg', tag)
     : document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
@@ -40,6 +42,7 @@ const P = {
   back: 'M15 18l-6-6 6-6',
   down: 'M6 9l6 6 6-6',
   chevron: 'M9 6l6 6-6 6',
+  chart: 'M4 19h16M6 16l4-5 3 3 5-7',
   more: 'M5 12h.01M12 12h.01M19 12h.01',
   plus: 'M12 5v14M5 12h14',
   cloud: 'M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z',

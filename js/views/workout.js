@@ -9,6 +9,7 @@ import { initials } from '../lib/search.js';
 import { formatKg } from '../lib/number.js';
 import { openPicker } from './picker.js';
 import { uuid } from '../lib/config.js';
+import { exerciseHrefFor } from './exercises.js';
 
 const SS_COLORS = ['var(--superset-1)', 'var(--superset-2)', 'var(--superset-3)'];
 const REST_OPTIONS = [0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300];
@@ -41,7 +42,7 @@ function exerciseCard(ex, index, ssColor) {
     h('div', { class: 'ex-head' },
       h('span', { class: 'thumb sm', 'aria-hidden': 'true' }, initials(ex.nome)),
       h('div', { class: 'grow' },
-        h('div', { class: 'ex-name' }, ex.nome, ' ', ex.superserie ? h('span', { class: 'ss-badge', 'aria-label': `superserie ${ex.superserie}` }, ex.superserie) : null)),
+        h('a', { class: 'ex-name ex-link', href: exerciseHrefFor(ex.esercizio_id, ex.nome) }, ex.nome, ' ', ex.superserie ? h('span', { class: 'ss-badge', 'aria-label': `superserie ${ex.superserie}` }, ex.superserie) : null)),
       h('button', { class: 'icon-btn', 'aria-label': `Opzioni ${ex.nome}`, onClick: () => exerciseMenu(ex, index) }, icon('more'))),
     h('div', { class: 'ex-meta' },
       h('button', { class: 'small', style: { color: 'var(--text-accent)', minHeight: '32px' }, onClick: () => restMenu(ex) },

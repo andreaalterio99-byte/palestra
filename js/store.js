@@ -218,3 +218,41 @@ export async function importBackup(json) {
     return { workouts: w, sets: n };
   });
 }
+
+/**
+ * Righe Serie di un esercizio (chiave = id della libreria, oppure "nome:…" per gli esercizi liberi)
+ * più la mappa degli allenamenti, per le statistiche.
+ */
+export async function exerciseData(key, nome = null) {
+  return tx(['workouts', 'sets'], 'readonly', async (s) => {
+    let rows;
+    if (key.startsWith('nome:')) {
+      const n = key.slice(5);
+      rows = (await s.sets.getAll()).filter((r) => !r.esercizio_id && r.esercizio === n);
+    } else {
+      rows = await s.sets.byIndex('esercizio_id', key);
+      // stesse serie scritte a mano nel foglio senza id esercizio ma con lo stesso nome
+      if (nome) rows = rows.concat((await s.sets.getAll()).filter((r) => !r.esercizio_id && r.esercizio === nome));
+    }
+    const workouts = new Map();
+    for (const r of rows) if (!workouts.has(r.allenamento_id)) workouts.set(r.allenamento_id, await s.workouts.get(r.allenamento_id));
+    return { rows, workouts };
+  });
+}
+
+/** Esercizi con almeno una serie: ultima data, numero di allenamenti, peso massimo. */
+export async function exerciseIndex() {
+  const { sets, ws } = await tx(['workouts', 'sets'], 'readonly', async (s) => ({ sets: await s.sets.getAll(), ws: await s.workouts.getAll() }));
+  const wDate = new Map(ws.map((w) => [w.id, w.data]));
+  const map = new Map();
+  for (const r of sets) {
+    const key = r.esercizio_id ? r.esercizio_id : `nome:${r.esercizio}`;
+    if (!map.has(key)) map.set(key, { key, nome: r.esercizio, esercizio_id: r.esercizio_id || '', last: '', workouts: new Set(), maxKg: null });
+    const e = map.get(key);
+    const d = wDate.get(r.allenamento_id) || r.data || '';
+    if (d > e.last) { e.last = d; e.nome = r.esercizio; }
+    e.workouts.add(r.allenamento_id);
+    if (r.tipo !== 'riscaldamento' && r.kg != null && (e.maxKg == null || r.kg > e.maxKg)) e.maxKg = r.kg;
+  }
+  return [...map.values()].map((e) => ({ ...e, workouts: e.workouts.size })).sort((a, b) => b.last.localeCompare(a.last));
+}

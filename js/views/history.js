@@ -6,6 +6,7 @@ import { topbar, syncBadge, gearLink, tabbar, backLink, errorBanner } from './co
 import { summarize, formatDuration, TIPO_LETTER } from '../workout/session.js';
 import { formatKg } from '../lib/number.js';
 import { startWorkout } from '../workout/controller.js';
+import { exerciseHrefFor } from './exercises.js';
 
 const monthKey = (iso) => fmtDate(iso, { month: 'long', year: 'numeric' });
 
@@ -42,7 +43,7 @@ function setsBlock(sum) {
   return sum.esercizi.map((e) => {
     let n = 0;
     return h('div', { class: 'card' },
-      h('div', { style: { fontWeight: 600, color: 'var(--text-accent)' } }, e.esercizio, e.superserie ? h('span', { class: 'ss-badge', style: { marginLeft: '6px' } }, e.superserie) : null),
+      h('a', { class: 'ex-link', href: exerciseHrefFor(e.esercizio_id, e.esercizio), style: { fontWeight: 600, color: 'var(--text-accent)' } }, e.esercizio, e.superserie ? h('span', { class: 'ss-badge', style: { marginLeft: '6px' } }, e.superserie) : null),
       e.sets.map((s) => {
         const label = TIPO_LETTER[s.tipo] || String(++n);
         return h('div', { class: 'hist-set' },

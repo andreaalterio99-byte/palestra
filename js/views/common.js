@@ -63,6 +63,7 @@ export function tabbar(active) {
   const tab = (href, key, ic, label) => h('a', { href, class: active === key ? 'on' : '', 'aria-current': active === key ? 'page' : null }, icon(ic), label);
   return h('nav', { class: 'tabbar', 'aria-label': 'Sezioni' },
     tab('#/', 'allena', 'dumbbell', 'Allena'),
+    tab('#/esercizi', 'esercizi', 'chart', 'Esercizi'),
     tab('#/storico', 'storico', 'history', 'Storico'));
 }
 

@@ -5,12 +5,13 @@ import { app, setRender, go, rerender } from './state.js';
 import { openDb, getMeta, setMeta } from './db.js';
 import { loadLibrary, applyPull } from './library.js';
 import { initSync, onSyncChange, syncNow, requestSync } from './sync/engine.js';
-import { stats, listWorkouts, getWorkout, lastByRoutine, persistSession } from './store.js';
+import { stats, listWorkouts, getWorkout, lastByRoutine, persistSession, exerciseIndex, exerciseData } from './store.js';
 import { setStats, refreshSyncBadges } from './views/common.js';
 import { renderHome } from './views/home.js';
 import { renderWorkout } from './views/workout.js';
 import { renderHistory, renderDetail, renderSummary } from './views/history.js';
 import { renderSettings, settingsInfo } from './views/settings.js';
+import { renderExerciseList, renderExercise } from './views/exercises.js';
 import { startTicker, stopTicker, flushSession, acquireWakeLock, finishWorkout } from './workout/controller.js';
 
 const root = document.getElementById('app');
@@ -42,6 +43,14 @@ async function render() {
         const data = await getWorkout(arg);
         const backupDue = !app.lastExport || Date.now() - app.lastExport > 7 * 86400000;
         nodes = renderSummary(data, { backupDue, pending: data?.pending });
+        break;
+      }
+      case 'esercizi':
+        nodes = renderExerciseList(await exerciseIndex());
+        break;
+      case 'esercizio': {
+        const lib = app.library.find((e) => e.id === arg);
+        nodes = renderExercise(arg, await exerciseData(arg, lib?.nome));
         break;
       }
       case 'impostazioni':
