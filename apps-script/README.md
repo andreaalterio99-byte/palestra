@@ -15,7 +15,9 @@ File da incollare nel progetto Apps Script del foglio **Palestra** (Estensioni �
 2. Esegui **`setup()`** e autorizza: la schermata deve chiedere accesso solo a questo foglio. È idempotente: rieseguila quando vuoi, serve anche a ripararlo (aggiunge tab o colonne mancanti, non tocca i dati).
 3. **Deploy → Nuovo deployment → App web**, *Esegui come: io*, *Chi ha accesso: chiunque*. Copia l'URL `/exec`.
 4. Impostazioni progetto → Proprietà script: aggiungi `EXEC_URL` = l'URL `/exec`. Facoltativo: `PAGES_URL` = indirizzo GitHub Pages dell'app.
-5. Esegui **`setupLink()`** e incolla la stringa che compare nel log **dentro l'app installata** (Impostazioni → Incolla configurazione).
+5. Esegui **`setupLink()`** (lo fa anche `setup()` alla fine) e incolla la stringa che compare nel log **dentro l'app installata** (Impostazioni → Incolla configurazione).
+
+> Con clasp si può evitare il passo 4: un file `Deploy.gs` fuori dal repo con `const DEPLOY_EXEC_URL = '…/exec'` e `const DEPLOY_PAGES_URL = '…'` viene letto da `setupLink()`.
 
 ## Aggiornare lo script
 Sempre **Gestisci deployment → ✏️ → Versione: Nuova versione**. *Nuovo deployment* cambia l'URL e l'app smette di sincronizzare.
