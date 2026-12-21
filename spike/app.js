@@ -96,8 +96,8 @@ async function renderEnv() {
   const persisted = navigator.storage?.persisted ? await navigator.storage.persisted() : 'n/d';
   const est = navigator.storage?.estimate ? await navigator.storage.estimate() : null;
   const rows = [
-    ['Modalità', standalone ? 'PWA installata (standalone)' : 'Safari (non installata)'],
-    ['Istanza IDB', `${instance}  ← deve essere diversa tra Safari e PWA`],
+    ['Modalità', standalone ? 'PWA installata (standalone)' : `${/CriOS/.test(navigator.userAgent) ? 'Chrome' : /FxiOS/.test(navigator.userAgent) ? 'Firefox' : /EdgiOS/.test(navigator.userAgent) ? 'Edge' : 'Safari'} (non installata)`],
+    ['Istanza IDB', `${instance}  ← deve essere diversa tra browser e PWA`],
     ['Aperture', `${opens}  ← cresce anche dopo kill dall'app switcher`],
     ['Persistente', String(persisted)],
     ['Quota', est ? `${Math.round(est.usage / 1024)} KB usati / ${Math.round(est.quota / 1048576)} MB` : 'n/d'],
