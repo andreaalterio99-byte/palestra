@@ -87,6 +87,7 @@ function setup() {
 
   const msg = report.filter(String).join('\n') || 'Nessuna modifica: il foglio era già a posto.';
   Logger.log(msg);
+  setupLink(); // stampa la configurazione da incollare nell'app
   return msg;
 }
 
@@ -243,16 +244,19 @@ function buildDashboard_(ss, sh) {
 
 /**
  * Scrive nel log la stringa da incollare DENTRO la PWA installata (Impostazioni → Incolla configurazione).
- * URL: Script Property EXEC_URL se impostata (consigliato), altrimenti ScriptApp.getService().getUrl().
+ * URL, in ordine: Script Property EXEC_URL, costante DEPLOY_EXEC_URL (file Deploy.gs opzionale,
+ * fuori dal repo), ScriptApp.getService().getUrl().
  */
 function setupLink() {
   const props = PropertiesService.getScriptProperties();
-  const url = props.getProperty('EXEC_URL') || ScriptApp.getService().getUrl();
+  const deployUrl = typeof DEPLOY_EXEC_URL === 'string' ? DEPLOY_EXEC_URL : '';
+  const deployPages = typeof DEPLOY_PAGES_URL === 'string' ? DEPLOY_PAGES_URL : '';
+  const url = props.getProperty('EXEC_URL') || deployUrl || ScriptApp.getService().getUrl();
   if (!/\/exec$/.test(url)) {
     Logger.log('Attenzione: l\'URL non finisce in /exec (%s). Imposta la Script Property EXEC_URL con l\'URL del deploy.', url);
   }
   const payload = Utilities.base64EncodeWebSafe(JSON.stringify({ u: url, t: props.getProperty('TOKEN') }));
-  const link = (props.getProperty('PAGES_URL') || '') + '#setup=' + payload;
+  const link = (props.getProperty('PAGES_URL') || deployPages || '') + '#setup=' + payload;
   Logger.log('Incolla questo nella PWA (poi cancellalo dalle note):\n%s', link);
   return link;
 }
