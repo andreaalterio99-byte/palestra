@@ -200,6 +200,7 @@ export function renderSettings(info) {
         h('dl', { class: 'kv' },
           h('dt', null, 'Versione'), h('dd', null, APP_VERSION),
           h('dt', null, 'Modalità'), h('dd', null, app.standalone ? 'installata' : 'browser'),
+          h('dt', null, 'Uso offline'), h('dd', null, navigator.serviceWorker?.controller ? 'pronto' : 'non attivo (riapri l\'app)'),
           h('dt', null, 'Archivio persistente'), h('dd', null, persisted == null ? 'sconosciuto' : persisted ? 'sì' : 'no')),
         persisted ? null : h('div', { class: 'btns', style: { marginTop: 'var(--space-3)' } }, h('button', { class: 'btn sm', onClick: requestPersist }, 'Chiedi archivio persistente')),
         app.updateReady && h('div', { class: 'btns', style: { marginTop: 'var(--space-3)' } },
