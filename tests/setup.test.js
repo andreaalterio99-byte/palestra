@@ -26,7 +26,7 @@ describe('US-002: setup() su foglio vuoto', () => {
     assert.equal(g.ss.tz, 'Europe/Rome');
   });
   it('scrive il seed degli esercizi con id e nascosto=false', () => {
-    const rows = g.ss.getSheetByName('Esercizi').rowsAsObjects();
+    const rows = g.ss.getSheetByName('Esercizi').rowsAsObjects().filter((r) => r.nome); // le caselle riempiono di FALSE le altre righe
     assert.equal(rows.length, g.SEED_ESERCIZI.length);
     assert.equal(rows[0].id, 'panca-piana-bilanciere');
     assert.equal(rows[0].nascosto, false);
@@ -83,7 +83,7 @@ describe('US-002: setup() è idempotente', () => {
     es.getRange(1, 1, 1, 2).setValues([['nome', 'gruppo']]);
     es.getRange(2, 1, 1, 2).setValues([['Il mio esercizio', 'Petto']]);
     g.call('setup');
-    assert.equal(es.rowsAsObjects().length, 1);
+    assert.equal(es.rowsAsObjects().filter((r) => r.nome).length, 1);
   });
 });
 
@@ -98,6 +98,18 @@ describe('US-014: Dashboard nel foglio', () => {
     for (const ref of ['Serie!A2:A', 'Serie!D2:D', 'Serie!F2:F', 'Serie!G2:G', 'Serie!H2:H']) assert.ok(f.includes(ref), ref);
     g.call('setup');
     assert.equal(g.sheets.filter((s) => s.name === 'Dashboard').length, 1);
+  });
+  it('formule con ";" (locale it_IT); un Dashboard in errore viene ricreato, uno sano no', () => {
+    const g = createGas();
+    g.call('setup');
+    const formulas = () => g.ss.getSheetByName('Dashboard').formulas;
+    for (const f of Object.values(formulas())) assert.ok(!f.replace(/"[^"]*"/g, '').includes(','), f);
+    const sano = g.ss.getSheetByName('Dashboard');
+    g.call('setup');
+    assert.equal(g.ss.getSheetByName('Dashboard'), sano);
+    sano.getRange(4, 1).setValue('#ERROR!');
+    g.call('setup');
+    assert.notEqual(g.ss.getSheetByName('Dashboard'), sano);
   });
   it('rebuildDashboard segue le colonne spostate', () => {
     const g = createGas();

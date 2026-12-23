@@ -14,7 +14,7 @@
  * setup() è idempotente: rieseguirla non tocca i dati, aggiunge solo ciò che manca.
  */
 
-const SERVER_V = '0.1.0';
+const SERVER_V = '0.1.1';
 
 // Tipi di colonna → formato cella. Le colonne si individuano SEMPRE per intestazione.
 const T = { TEXT: '@', DATETIME: 'dd/mm/yyyy hh:mm', INT: '0', NUM: '0.##', BOOL: 'bool' };
@@ -163,8 +163,10 @@ function applyValidations_(ss) {
 /** Scrive la libreria di partenza SOLO se il tab Esercizi non ha righe. Non sovrascrive mai. */
 function seedExercises_(ss) {
   const sh = ss.getSheetByName('Esercizi');
-  if (sh.getLastRow() > 1) return 0;
   const col = headerIndex_(sh);
+  // Le caselle di "nascosto" riempiono le righe di FALSE: getLastRow() non basta, si guarda la colonna nome.
+  const last = sh.getLastRow();
+  if (last > 1 && sh.getRange(2, col.nome + 1, last - 1, 1).getValues().some(function (r) { return r[0] !== ''; })) return 0;
   const order = ['nome', 'gruppo', 'secondari', 'attrezzo', 'tipo_misura', 'alias', 'img', 'nascosto', 'id'];
   const width = sh.getLastColumn();
   const rows = SEED_ESERCIZI.map(function (r) {
@@ -188,7 +190,9 @@ function ensureToken_() {
 // ---------------------------------------------------------------------------
 
 function ensureDashboard_(ss) {
-  if (ss.getSheetByName('Dashboard')) return false;
+  const old = ss.getSheetByName('Dashboard');
+  if (old && old.getRange('A4').getDisplayValue() !== '#ERROR!') return false;
+  if (old) ss.deleteSheet(old); // formule illeggibili (v0.1.0 usava la virgola come separatore): si ricrea
   buildDashboard_(ss, ss.insertSheet('Dashboard'));
   return true;
 }
@@ -199,6 +203,11 @@ function rebuildDashboard() {
   const old = ss.getSheetByName('Dashboard');
   if (old) ss.deleteSheet(old);
   buildDashboard_(ss, ss.insertSheet('Dashboard'));
+}
+
+/** Con locale it_IT gli argomenti si separano con ";" (accettato da ogni locale). Le stringhe non si toccano. */
+function f_(formula) {
+  return formula.replace(/"[^"]*"|,/g, function (m) { return m === ',' ? ';' : m; });
 }
 
 function buildDashboard_(ss, sh) {
@@ -219,13 +228,13 @@ function buildDashboard_(ss, sh) {
   const day = 'IFERROR(INT(' + r('data') + '),0)';
   const num = function (h) { return 'IFERROR(--' + r(h) + ',0)'; };
   const cond = r('esercizio') + '=$B$1, ' + r('tipo') + '<>"riscaldamento"';
-  sh.getRange('A4').setFormula('=IFERROR(SORT(UNIQUE(FILTER(' + day + ', ' + cond + ', ' + day + '>0))))');
-  sh.getRange('B4').setFormula('=MAP(A4:A, LAMBDA(d, IF(d="",, MAX(FILTER(' + num('kg') + ', ' + cond +
-    ', ' + day + '=d)))))');
-  sh.getRange('C4').setFormula('=MAP(A4:A, LAMBDA(d, IF(d="",, SUMPRODUCT((' + r('esercizio') + '=$B$1)*(' +
-    r('tipo') + '<>"riscaldamento")*(' + day + '=d)*' + num('kg') + '*' + num('reps') + '))))');
-  sh.getRange('D4').setFormula('=MAP(A4:A, LAMBDA(d, IF(d="",, ROUND(MAX(FILTER(' + num('kg') + '*(1+' + num('reps') +
-    '/30), ' + cond + ', ' + day + '=d)), 1))))');
+  sh.getRange('A4').setFormula(f_('=IFERROR(SORT(UNIQUE(FILTER(' + day + ', ' + cond + ', ' + day + '>0))))'));
+  sh.getRange('B4').setFormula(f_('=MAP(A4:A, LAMBDA(d, IF(d="",, MAX(FILTER(' + num('kg') + ', ' + cond +
+    ', ' + day + '=d)))))'));
+  sh.getRange('C4').setFormula(f_('=MAP(A4:A, LAMBDA(d, IF(d="",, SUMPRODUCT((' + r('esercizio') + '=$B$1)*(' +
+    r('tipo') + '<>"riscaldamento")*(' + day + '=d)*' + num('kg') + '*' + num('reps') + '))))'));
+  sh.getRange('D4').setFormula(f_('=MAP(A4:A, LAMBDA(d, IF(d="",, ROUND(MAX(FILTER(' + num('kg') + '*(1+' + num('reps') +
+    '/30), ' + cond + ', ' + day + '=d)), 1))))'));
   sh.getRange('A4:A').setNumberFormat('dd/mm/yyyy');
 
   const chart = sh.newChart()

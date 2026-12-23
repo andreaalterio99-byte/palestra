@@ -27,7 +27,13 @@ class Range {
   setFormula(f) { this.sheet.formulas[`${this.row},${this.col}`] = f; this.sheet._set(this.row, this.col, f); return this; }
   setFontWeight() { return this; }
   setNumberFormat(f) { this.sheet.calls.push(['format', this.col, f]); return this; }
-  setDataValidation(v) { this.sheet.calls.push(['validation', this.col, v]); return this; }
+  setDataValidation(v) {
+    this.sheet.calls.push(['validation', this.col, v]);
+    // Come Sheets: una casella di controllo scrive FALSE nelle celle vuote.
+    if (v && 'requireCheckbox' in v) for (let r = this.row; r < this.row + Math.min(this.rows, 200); r++) if (this.sheet._get(r, this.col) === '') this.sheet._set(r, this.col, false);
+    return this;
+  }
+  getDisplayValue() { return String(this.sheet._get(this.row, this.col)); }
   protect() {
     const p = { desc: '', getDescription: () => p.desc, setDescription: (d) => { p.desc = d; return p; }, setWarningOnly: () => p };
     this.sheet.protections.push(p);
