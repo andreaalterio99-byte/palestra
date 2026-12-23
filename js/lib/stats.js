@@ -11,6 +11,21 @@ export function e1rm(kg, reps) {
   return reps === 1 ? kg : Math.round(kg * (1 + reps / 30) * 10) / 10;
 }
 
+/** Esercizi assistiti: i kg sono l'aiuto della macchina, quindi meno è meglio e volume/massimale non hanno senso. */
+const ASSISTED = new Set(['trazioni-assistite-macchina', 'trazioni-supine-assistite-macchina']);
+export const isAssisted = (id) => ASSISTED.has(id);
+/** true se il peso a è migliore di b. */
+const heavier = (a, b, assisted) => (assisted ? a < b : a > b);
+
+/** Serie a migliore della serie b: peso (o meno aiuto), poi ripetizioni. */
+export function betterSet(a, b) {
+  if (!b) return true;
+  const as = isAssisted(a.esercizio_id);
+  const none = as ? Infinity : 0;
+  const ka = a.kg ?? none; const kb = b.kg ?? none;
+  return ka === kb ? (a.reps ?? 0) > (b.reps ?? 0) : heavier(ka, kb, as);
+}
+
 const work = (s) => s.tipo !== 'riscaldamento';
 
 /** Chiave di un esercizio: id della libreria, oppure il nome per gli esercizi liberi. */
@@ -34,16 +49,17 @@ export function sessionsOf(rows, workoutsById = new Map()) {
     const ws = sets.filter(work);
     let maxKg = null; let bestE1rm = null; let volume = 0; let maxReps = null; let bestSet = null; let bestSetVol = null;
     for (const s of ws) {
-      if (s.kg != null && (maxKg == null || s.kg > maxKg)) maxKg = s.kg;
-      const e = e1rm(s.kg, s.reps);
+      const as = isAssisted(s.esercizio_id);
+      if (s.kg != null && (maxKg == null || heavier(s.kg, maxKg, as))) maxKg = s.kg;
+      const e = as ? null : e1rm(s.kg, s.reps);
       if (e != null && (bestE1rm == null || e > bestE1rm)) bestE1rm = e;
-      if (s.kg != null && s.reps != null) {
+      if (!as && s.kg != null && s.reps != null) {
         volume += s.kg * s.reps;
         const v = s.kg * s.reps;
         if (bestSetVol == null || v > bestSetVol) bestSetVol = v;
       }
       if (s.reps != null && (maxReps == null || s.reps > maxReps)) maxReps = s.reps;
-      if (!bestSet || (s.kg ?? 0) > (bestSet.kg ?? 0) || ((s.kg ?? 0) === (bestSet.kg ?? 0) && (s.reps ?? 0) > (bestSet.reps ?? 0))) bestSet = s;
+      if (betterSet(s, bestSet)) bestSet = s;
     }
     out.push({
       workoutId: wid,
@@ -88,25 +104,26 @@ export function seriesFor(sessions, metric, range = 'tutto', now = Date.now()) {
 
 /** Record personali. byReps: peso migliore per ogni numero esatto di ripetizioni (1..12). */
 export function records(sessions) {
-  const best = (get) => {
+  const assisted = sessions.some((s) => s.sets.some((x) => isAssisted(x.esercizio_id)));
+  const best = (get, less = false) => {
     let r = null;
     for (const s of sessions) {
       for (const x of s.sets.filter(work)) {
         const v = get(x);
-        if (v != null && (r == null || v > r.value)) r = { value: v, set: x, data: s.data };
+        if (v != null && (r == null || heavier(v, r.value, less))) r = { value: v, set: x, data: s.data };
       }
     }
     return r;
   };
-  const maxKg = best((x) => x.kg);
-  const bestE1rm = best((x) => e1rm(x.kg, x.reps));
-  const setVolume = best((x) => (x.kg != null && x.reps != null ? Math.round(x.kg * x.reps * 10) / 10 : null));
+  const maxKg = best((x) => x.kg, assisted);
+  const bestE1rm = assisted ? null : best((x) => e1rm(x.kg, x.reps));
+  const setVolume = assisted ? null : best((x) => (x.kg != null && x.reps != null ? Math.round(x.kg * x.reps * 10) / 10 : null));
   const maxReps = best((x) => x.reps);
   let sessionVolume = null;
   for (const s of sessions) if (s.volume > 0 && (!sessionVolume || s.volume > sessionVolume.value)) sessionVolume = { value: s.volume, data: s.data };
   const byReps = [];
   for (let r = 1; r <= 12; r++) {
-    const b = best((x) => (x.reps === r && x.kg != null ? x.kg : null));
+    const b = best((x) => (x.reps === r && x.kg != null ? x.kg : null), assisted);
     if (b) byReps.push({ reps: r, kg: b.value, data: b.data });
   }
   return { maxKg, bestE1rm, setVolume, sessionVolume, maxReps, byReps };

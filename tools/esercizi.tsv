@@ -94,3 +94,20 @@ russian-twist	Russian twist	Obliqui	Addominali	corpo libero	corpo_libero	torsion
 ab-wheel	Ab wheel	Addominali		corpo libero	corpo_libero	ruota addominali;rollout
 pallof-press-ai-cavi	Pallof press ai cavi	Obliqui	Addominali	cavi	peso_reps	antirotazione
 kettlebell-swing	Kettlebell swing	Glutei	Femorali;Lombari	kettlebell	peso_reps	swing
+leg-press-orizzontale-macchina	Leg press orizzontale (macchina)	Quadricipiti	Glutei;Femorali	macchina	peso_reps	horizontal leg press;seated leg press
+lat-machine-presa-inversa	Lat machine presa inversa	Dorsali	Bicipiti	cavi	peso_reps	reverse grip lat pulldown;lat machine supina
+lat-pulldown-macchina	Lat pulldown (macchina)	Dorsali	Bicipiti;Schiena alta	macchina	peso_reps	lat pulldown machine
+trazioni-presa-stretta	Trazioni presa stretta	Dorsali	Bicipiti	corpo libero	corpo_libero	close grip pull up
+trazioni-supine-assistite-macchina	Trazioni supine assistite (macchina)	Dorsali	Bicipiti	macchina	peso_reps	assisted chin up
+macchina-tricipiti	Macchina tricipiti	Tricipiti		macchina	peso_reps	triceps machine;tricep extension machine
+push-down-a-un-braccio-ai-cavi	Push-down a un braccio ai cavi	Tricipiti		cavi	peso_reps	single arm pushdown
+estensioni-tricipiti-a-un-braccio-ai-cavi	Estensioni tricipiti a un braccio ai cavi	Tricipiti		cavi	peso_reps	single arm cable triceps extension
+estensioni-tricipiti-a-un-braccio-manubrio	Estensioni tricipiti a un braccio (manubrio)	Tricipiti		manubri	peso_reps	single arm triceps extension
+croci-inclinate-manubri	Croci inclinate (manubri)	Petto	Spalle	manubri	peso_reps	incline fly;incline dumbbell fly
+chest-press-convergente-macchina	Chest press convergente (macchina)	Petto	Tricipiti;Spalle	macchina	peso_reps	converging chest press;iso-lateral chest press
+piegamenti-declinati	Piegamenti declinati	Petto	Spalle;Tricipiti	corpo libero	corpo_libero	decline push up
+alzate-laterali-macchina	Alzate laterali (macchina)	Spalle		macchina	peso_reps	lateral raise machine
+glutes-machine	Glutes machine	Glutei	Femorali	macchina	peso_reps	glute machine;glute kickback machine
+calf-a-una-gamba-in-piedi	Calf a una gamba in piedi	Polpacci		corpo libero	corpo_libero	single leg calf raise
+knee-raise-sdraiato	Knee raise sdraiato	Addominali		corpo libero	corpo_libero	lying knee raise
+forbici-addominali	Forbici (addominali)	Addominali		corpo libero	corpo_libero	scissor crunch;flutter kicks

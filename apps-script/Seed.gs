@@ -95,5 +95,22 @@ const SEED_ESERCIZI = [
   ["Russian twist", "Obliqui", "Addominali", "corpo libero", "corpo_libero", "torsioni", "", false, "russian-twist"],
   ["Ab wheel", "Addominali", "", "corpo libero", "corpo_libero", "ruota addominali; rollout", "", false, "ab-wheel"],
   ["Pallof press ai cavi", "Obliqui", "Addominali", "cavi", "peso_reps", "antirotazione", "", false, "pallof-press-ai-cavi"],
-  ["Kettlebell swing", "Glutei", "Femorali, Lombari", "kettlebell", "peso_reps", "swing", "", false, "kettlebell-swing"]
+  ["Kettlebell swing", "Glutei", "Femorali, Lombari", "kettlebell", "peso_reps", "swing", "", false, "kettlebell-swing"],
+  ["Leg press orizzontale (macchina)", "Quadricipiti", "Glutei, Femorali", "macchina", "peso_reps", "horizontal leg press; seated leg press", "", false, "leg-press-orizzontale-macchina"],
+  ["Lat machine presa inversa", "Dorsali", "Bicipiti", "cavi", "peso_reps", "reverse grip lat pulldown; lat machine supina", "", false, "lat-machine-presa-inversa"],
+  ["Lat pulldown (macchina)", "Dorsali", "Bicipiti, Schiena alta", "macchina", "peso_reps", "lat pulldown machine", "", false, "lat-pulldown-macchina"],
+  ["Trazioni presa stretta", "Dorsali", "Bicipiti", "corpo libero", "corpo_libero", "close grip pull up", "", false, "trazioni-presa-stretta"],
+  ["Trazioni supine assistite (macchina)", "Dorsali", "Bicipiti", "macchina", "peso_reps", "assisted chin up", "", false, "trazioni-supine-assistite-macchina"],
+  ["Macchina tricipiti", "Tricipiti", "", "macchina", "peso_reps", "triceps machine; tricep extension machine", "", false, "macchina-tricipiti"],
+  ["Push-down a un braccio ai cavi", "Tricipiti", "", "cavi", "peso_reps", "single arm pushdown", "", false, "push-down-a-un-braccio-ai-cavi"],
+  ["Estensioni tricipiti a un braccio ai cavi", "Tricipiti", "", "cavi", "peso_reps", "single arm cable triceps extension", "", false, "estensioni-tricipiti-a-un-braccio-ai-cavi"],
+  ["Estensioni tricipiti a un braccio (manubrio)", "Tricipiti", "", "manubri", "peso_reps", "single arm triceps extension", "", false, "estensioni-tricipiti-a-un-braccio-manubrio"],
+  ["Croci inclinate (manubri)", "Petto", "Spalle", "manubri", "peso_reps", "incline fly; incline dumbbell fly", "", false, "croci-inclinate-manubri"],
+  ["Chest press convergente (macchina)", "Petto", "Tricipiti, Spalle", "macchina", "peso_reps", "converging chest press; iso-lateral chest press", "", false, "chest-press-convergente-macchina"],
+  ["Piegamenti declinati", "Petto", "Spalle, Tricipiti", "corpo libero", "corpo_libero", "decline push up", "", false, "piegamenti-declinati"],
+  ["Alzate laterali (macchina)", "Spalle", "", "macchina", "peso_reps", "lateral raise machine", "", false, "alzate-laterali-macchina"],
+  ["Glutes machine", "Glutei", "Femorali", "macchina", "peso_reps", "glute machine; glute kickback machine", "", false, "glutes-machine"],
+  ["Calf a una gamba in piedi", "Polpacci", "", "corpo libero", "corpo_libero", "single leg calf raise", "", false, "calf-a-una-gamba-in-piedi"],
+  ["Knee raise sdraiato", "Addominali", "", "corpo libero", "corpo_libero", "lying knee raise", "", false, "knee-raise-sdraiato"],
+  ["Forbici (addominali)", "Addominali", "", "corpo libero", "corpo_libero", "scissor crunch; flutter kicks", "", false, "forbici-addominali"]
 ];

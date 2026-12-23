@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-20",
+ "generated": "2026-12-23",
  "gruppi": [
   "Petto",
   "Dorsali",
@@ -1379,6 +1379,239 @@
    "tipo_misura": "peso_reps",
    "alias": [
     "swing"
+   ],
+   "img": ""
+  },
+  {
+   "id": "leg-press-orizzontale-macchina",
+   "nome": "Leg press orizzontale (macchina)",
+   "gruppo": "Quadricipiti",
+   "secondari": [
+    "Glutei",
+    "Femorali"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "horizontal leg press",
+    "seated leg press"
+   ],
+   "img": ""
+  },
+  {
+   "id": "lat-machine-presa-inversa",
+   "nome": "Lat machine presa inversa",
+   "gruppo": "Dorsali",
+   "secondari": [
+    "Bicipiti"
+   ],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "reverse grip lat pulldown",
+    "lat machine supina"
+   ],
+   "img": ""
+  },
+  {
+   "id": "lat-pulldown-macchina",
+   "nome": "Lat pulldown (macchina)",
+   "gruppo": "Dorsali",
+   "secondari": [
+    "Bicipiti",
+    "Schiena alta"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "lat pulldown machine"
+   ],
+   "img": ""
+  },
+  {
+   "id": "trazioni-presa-stretta",
+   "nome": "Trazioni presa stretta",
+   "gruppo": "Dorsali",
+   "secondari": [
+    "Bicipiti"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "close grip pull up"
+   ],
+   "img": ""
+  },
+  {
+   "id": "trazioni-supine-assistite-macchina",
+   "nome": "Trazioni supine assistite (macchina)",
+   "gruppo": "Dorsali",
+   "secondari": [
+    "Bicipiti"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "assisted chin up"
+   ],
+   "img": ""
+  },
+  {
+   "id": "macchina-tricipiti",
+   "nome": "Macchina tricipiti",
+   "gruppo": "Tricipiti",
+   "secondari": [],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "triceps machine",
+    "tricep extension machine"
+   ],
+   "img": ""
+  },
+  {
+   "id": "push-down-a-un-braccio-ai-cavi",
+   "nome": "Push-down a un braccio ai cavi",
+   "gruppo": "Tricipiti",
+   "secondari": [],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "single arm pushdown"
+   ],
+   "img": ""
+  },
+  {
+   "id": "estensioni-tricipiti-a-un-braccio-ai-cavi",
+   "nome": "Estensioni tricipiti a un braccio ai cavi",
+   "gruppo": "Tricipiti",
+   "secondari": [],
+   "attrezzo": "cavi",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "single arm cable triceps extension"
+   ],
+   "img": ""
+  },
+  {
+   "id": "estensioni-tricipiti-a-un-braccio-manubrio",
+   "nome": "Estensioni tricipiti a un braccio (manubrio)",
+   "gruppo": "Tricipiti",
+   "secondari": [],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "single arm triceps extension"
+   ],
+   "img": ""
+  },
+  {
+   "id": "croci-inclinate-manubri",
+   "nome": "Croci inclinate (manubri)",
+   "gruppo": "Petto",
+   "secondari": [
+    "Spalle"
+   ],
+   "attrezzo": "manubri",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "incline fly",
+    "incline dumbbell fly"
+   ],
+   "img": ""
+  },
+  {
+   "id": "chest-press-convergente-macchina",
+   "nome": "Chest press convergente (macchina)",
+   "gruppo": "Petto",
+   "secondari": [
+    "Tricipiti",
+    "Spalle"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "converging chest press",
+    "iso-lateral chest press"
+   ],
+   "img": ""
+  },
+  {
+   "id": "piegamenti-declinati",
+   "nome": "Piegamenti declinati",
+   "gruppo": "Petto",
+   "secondari": [
+    "Spalle",
+    "Tricipiti"
+   ],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "decline push up"
+   ],
+   "img": ""
+  },
+  {
+   "id": "alzate-laterali-macchina",
+   "nome": "Alzate laterali (macchina)",
+   "gruppo": "Spalle",
+   "secondari": [],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "lateral raise machine"
+   ],
+   "img": ""
+  },
+  {
+   "id": "glutes-machine",
+   "nome": "Glutes machine",
+   "gruppo": "Glutei",
+   "secondari": [
+    "Femorali"
+   ],
+   "attrezzo": "macchina",
+   "tipo_misura": "peso_reps",
+   "alias": [
+    "glute machine",
+    "glute kickback machine"
+   ],
+   "img": ""
+  },
+  {
+   "id": "calf-a-una-gamba-in-piedi",
+   "nome": "Calf a una gamba in piedi",
+   "gruppo": "Polpacci",
+   "secondari": [],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "single leg calf raise"
+   ],
+   "img": ""
+  },
+  {
+   "id": "knee-raise-sdraiato",
+   "nome": "Knee raise sdraiato",
+   "gruppo": "Addominali",
+   "secondari": [],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "lying knee raise"
+   ],
+   "img": ""
+  },
+  {
+   "id": "forbici-addominali",
+   "nome": "Forbici (addominali)",
+   "gruppo": "Addominali",
+   "secondari": [],
+   "attrezzo": "corpo libero",
+   "tipo_misura": "corpo_libero",
+   "alias": [
+    "scissor crunch",
+    "flutter kicks"
    ],
    "img": ""
   }

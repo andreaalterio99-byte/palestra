@@ -66,3 +66,11 @@ test('chiave esercizio: id o nome per gli esercizi liberi', () => {
   assert.equal(exerciseKey({ esercizio_id: 'panca', esercizio: 'Panca' }), 'panca');
   assert.equal(exerciseKey({ esercizio_id: '', esercizio: 'Mio esercizio' }), 'nome:Mio esercizio');
 });
+
+test('assistite: meno aiuto è meglio, niente volume né massimale', () => {
+  const A = [S('w2', 1, 30, 6), S('w2', 2, 20, 4)].map((x) => ({ ...x, esercizio_id: 'trazioni-assistite-macchina' }));
+  const s = sessionsOf(A, workouts);
+  assert.deepEqual([s[0].maxKg, s[0].volume, s[0].bestE1rm, s[0].bestSet.kg], [20, 0, null, 20]);
+  const r = records(s);
+  assert.deepEqual([r.maxKg.value, r.bestE1rm, r.setVolume, r.sessionVolume], [20, null, null, null]);
+});

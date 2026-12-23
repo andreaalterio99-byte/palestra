@@ -44,6 +44,7 @@ function setsBlock(sum) {
     let n = 0;
     return h('div', { class: 'card' },
       h('a', { class: 'ex-link', href: exerciseHrefFor(e.esercizio_id, e.esercizio), style: { fontWeight: 600, color: 'var(--text-accent)' } }, e.esercizio, e.superserie ? h('span', { class: 'ss-badge', style: { marginLeft: '6px' } }, e.superserie) : null),
+      (() => { const t = e.sets.find((x) => x.note)?.note; return t ? h('p', { class: 'small secondary', style: { whiteSpace: 'pre-line' } }, t) : null; })(),
       e.sets.map((s) => {
         const label = TIPO_LETTER[s.tipo] || String(++n);
         return h('div', { class: 'hist-set' },

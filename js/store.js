@@ -4,6 +4,7 @@ import { tx, getMeta, setMeta } from './db.js';
 import { toRows, prevFromRows } from './workout/session.js';
 import { planPersist } from './workout/persist.js';
 import { mergeSnapshot } from './sync/core.js';
+import { isAssisted } from './lib/stats.js';
 
 const ALL = ['meta', 'workouts', 'sets', 'tombstones'];
 
@@ -252,7 +253,7 @@ export async function exerciseIndex() {
     const d = wDate.get(r.allenamento_id) || r.data || '';
     if (d > e.last) { e.last = d; e.nome = r.esercizio; }
     e.workouts.add(r.allenamento_id);
-    if (r.tipo !== 'riscaldamento' && r.kg != null && (e.maxKg == null || r.kg > e.maxKg)) e.maxKg = r.kg;
+    if (r.tipo !== 'riscaldamento' && r.kg != null && (e.maxKg == null || (isAssisted(key) ? r.kg < e.maxKg : r.kg > e.maxKg))) e.maxKg = r.kg;
   }
   return [...map.values()].map((e) => ({ ...e, workouts: e.workouts.size })).sort((a, b) => b.last.localeCompare(a.last));
 }

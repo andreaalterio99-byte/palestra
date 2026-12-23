@@ -15,6 +15,7 @@
 // }
 
 import { parseNumber, formatKg } from '../lib/number.js';
+import { isAssisted, betterSet } from '../lib/stats.js';
 
 export const DEFAULT_REST = 90;
 export const TIPI = ['normale', 'riscaldamento', 'drop', 'cedimento'];
@@ -330,8 +331,8 @@ export function summarize(workout, sets) {
     if (!byEx.has(key)) byEx.set(key, { esercizio: s.esercizio, esercizio_id: s.esercizio_id, superserie: s.superserie, sets: [], best: null });
     const e = byEx.get(key);
     e.sets.push(s);
-    if (s.tipo !== 'riscaldamento' && s.kg != null && s.reps != null) volume += s.kg * s.reps;
-    if (s.tipo !== 'riscaldamento' && (!e.best || (s.kg ?? 0) > (e.best.kg ?? 0) || ((s.kg ?? 0) === (e.best.kg ?? 0) && (s.reps ?? 0) > (e.best.reps ?? 0)))) e.best = s;
+    if (s.tipo !== 'riscaldamento' && !isAssisted(s.esercizio_id) && s.kg != null && s.reps != null) volume += s.kg * s.reps;
+    if (s.tipo !== 'riscaldamento' && betterSet(s, e.best)) e.best = s;
   }
   let durata = workout.durata_min;
   if (durata == null && workout.fine) durata = Math.round((Date.parse(workout.fine) - Date.parse(workout.data)) / 60000);

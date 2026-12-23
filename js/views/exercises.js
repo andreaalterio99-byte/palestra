@@ -5,7 +5,7 @@ import { app, rerender } from '../state.js';
 import { topbar, syncBadge, gearLink, tabbar } from './common.js';
 import { initials, norm } from '../lib/search.js';
 import { formatKg } from '../lib/number.js';
-import { sessionsOf, seriesFor, records, METRICS, RANGES } from '../lib/stats.js';
+import { sessionsOf, seriesFor, records, METRICS, RANGES, isAssisted } from '../lib/stats.js';
 import { lineChart } from '../ui/chart.js';
 import { TIPO_LETTER } from '../workout/session.js';
 
@@ -28,7 +28,7 @@ export function renderExerciseList(index) {
         h('span', { class: 'thumb sm' }, initials(e.nome)),
         h('span', { class: 'grow' },
           h('div', { class: 'ellipsis' }, e.nome),
-          h('div', { class: 'small muted' }, `${ago(e.last)} · ${e.workouts} ${e.workouts === 1 ? 'allenamento' : 'allenamenti'}${e.maxKg != null ? ` · max ${formatKg(e.maxKg)} kg` : ''}`)),
+          h('div', { class: 'small muted' }, `${ago(e.last)} · ${e.workouts} ${e.workouts === 1 ? 'allenamento' : 'allenamenti'}${e.maxKg != null ? ` · ${isAssisted(e.key) ? 'aiuto min' : 'max'} ${formatKg(e.maxKg)} kg` : ''}`)),
         h('span', { class: 'chev' }, icon('chevron')))))
         : h('div', { class: 'empty' }, index.length ? `Nessun esercizio per «${listQuery}».` : 'Le statistiche compaiono dopo il primo allenamento terminato.'));
   };
@@ -76,6 +76,8 @@ const fmtShort = (t) => fmtDate(new Date(t).toISOString(), { day: 'numeric', mon
 const fmtVal = (metric, v) => (v == null ? '—' : metric === 'reps' ? `${v} rip.` : `${formatKg(Math.round(v * 10) / 10)} kg`);
 
 function summary(sessions, lib) {
+  const assisted = isAssisted(view.key);
+  const metricLabel = (k) => (assisted && k === 'peso' ? 'Aiuto minimo' : METRICS[k].label);
   const pts = seriesFor(sessions, view.metric, view.range);
   const last = pts.at(-1);
   const headVal = h('span', { class: 'num', style: { fontSize: 'var(--fs-22)', fontWeight: 700 } }, last ? fmtVal(view.metric, last.v) : '—');
@@ -92,10 +94,11 @@ function summary(sessions, lib) {
     h('div', { class: 'card' },
       h('div', { class: 'row between', style: { marginBottom: 'var(--space-2)' } }, h('div', null, headVal, headDate), range),
       pts.length
-        ? lineChart(pts, { fmtV: (v) => (view.metric === 'reps' ? String(v) : formatKg(v)), fmtT: fmtShort, onSelect, label: `${METRICS[view.metric].label}, ${pts.length} punti` })
+        ? lineChart(pts, { fmtV: (v) => (view.metric === 'reps' ? String(v) : formatKg(v)), fmtT: fmtShort, onSelect, label: `${metricLabel(view.metric)}, ${pts.length} punti` })
         : h('p', { class: 'muted small' }, `Nessun dato: ${RANGES[view.range].label.toLowerCase()}. Prova «Tutto».`),
       h('div', { class: 'chips', style: { paddingBottom: 0 } },
-        Object.entries(METRICS).map(([k, m]) => h('button', { class: `chip${view.metric === k ? ' on' : ''}`, onClick: () => { view.metric = k; rerender(); } }, m.label))),
+        Object.keys(METRICS).filter((k) => !assisted || k === 'peso' || k === 'reps').map((k) => h('button', { class: `chip${view.metric === k ? ' on' : ''}`, onClick: () => { view.metric = k; rerender(); } }, metricLabel(k)))),
+      assisted && h('p', { class: 'small muted' }, 'I kg sono l\'aiuto della macchina: meno è meglio.'),
       view.metric === 'massimale' && h('p', { class: 'small muted' }, 'Stima con la formula di Epley (kg × (1 + rip./30)): indicativa, meno affidabile oltre 10-12 ripetizioni.')),
     recordCards(records(sessions)),
     h('p', { class: 'small muted' }, `${sessions.length} ${sessions.length === 1 ? 'allenamento' : 'allenamenti'} · riscaldamenti esclusi dalle statistiche.`),
@@ -103,15 +106,16 @@ function summary(sessions, lib) {
 }
 
 function recordCards(r) {
+  const assisted = isAssisted(view.key);
   const item = (label, rec, fmt) => h('div', { class: 'row between', style: { padding: '6px 0' } },
     h('span', { class: 'secondary' }, label),
     h('span', { class: 'num' }, rec ? fmt(rec) : '—', rec?.data ? h('span', { class: 'muted small' }, ` · ${fmtDate(rec.data, { day: 'numeric', month: 'short', year: '2-digit' })}`) : null));
   return h('div', { class: 'card' },
     h('h3', { style: { marginTop: 0 } }, 'Record personali'),
-    item('Peso massimo', r.maxKg, (x) => `${formatKg(x.value)} kg × ${x.set.reps ?? '—'}`),
-    item('Massimale stimato', r.bestE1rm, (x) => `${formatKg(x.value)} kg`),
-    item('Miglior serie (kg × rip.)', r.setVolume, (x) => `${formatKg(x.set.kg)} × ${x.set.reps}`),
-    item('Volume in una sessione', r.sessionVolume, (x) => `${formatKg(x.value)} kg`),
+    item(assisted ? 'Aiuto minimo' : 'Peso massimo', r.maxKg, (x) => `${formatKg(x.value)} kg × ${x.set.reps ?? '—'}`),
+    !assisted && item('Massimale stimato', r.bestE1rm, (x) => `${formatKg(x.value)} kg`),
+    !assisted && item('Miglior serie (kg × rip.)', r.setVolume, (x) => `${formatKg(x.set.kg)} × ${x.set.reps}`),
+    !assisted && item('Volume in una sessione', r.sessionVolume, (x) => `${formatKg(x.value)} kg`),
     item('Ripetizioni massime', r.maxReps, (x) => `${x.value}${x.set.kg != null ? ` × ${formatKg(x.set.kg)} kg` : ''}`));
 }
 
@@ -136,6 +140,7 @@ function historyView(sessions) {
       h('div', { class: 'row between' },
         h('div', { style: { fontWeight: 600 } }, s.nome || 'Allenamento'),
         h('div', { class: 'small secondary' }, fmtDate(s.data, { weekday: 'short', day: 'numeric', month: 'short', year: '2-digit' }))),
+      (() => { const t = s.sets.find((x) => x.note)?.note; return t ? h('p', { class: 'small secondary', style: { whiteSpace: 'pre-line' } }, t) : null; })(),
       s.sets.map((x) => h('div', { class: 'hist-set' },
         h('span', { class: `set-badge ${x.tipo}`, style: { width: '28px', height: '28px', fontSize: 'var(--fs-13)' } }, TIPO_LETTER[x.tipo] || String(++n)),
         h('span', null, x.kg != null ? `${formatKg(x.kg)} kg × ${x.reps ?? '—'}` : `${x.reps ?? '—'} rip.`),

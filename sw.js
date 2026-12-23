@@ -5,7 +5,7 @@
 //   (tocco su "Aggiorna", mai durante un allenamento).
 // Tenere CACHE allineato con js/version.js.
 
-const CACHE = 'palestra-0.2.0';
+const CACHE = 'palestra-0.3.0';
 const SHELL = [
   './',
   './index.html',
